@@ -1,59 +1,152 @@
-# TravelPlanner
+🌍 Roamio — Smart Travel Planner (Angular + Spring Boot)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Roamio is a modern, user-friendly travel planning platform that helps users create, edit, and manage their trips effortlessly.
+It features a clean dashboard, destination exploration, a quick trip planner, and a fully integrated backend for saving trip data.
 
-## Development server
+This repository contains two branches representing the full-stack architecture:
 
-To start a local development server, run:
+frontend → Angular 17 (standalone components)
 
-```bash
+backend → Spring Boot 3 + JPA + MySQL
+
+Roamio is designed to be fast, responsive, and visually consistent with a premium travel-app experience.
+
+✨ Key Features
+🧭 Dashboard
+
+Beautiful hero banner + quick filters
+
+Search trips by date, budget, destination, travelers
+
+Explore curated destinations
+
+Your Trips list with View / Edit / Delete actions
+
+📝 Quick Trip Planner
+
+Add trip name, dates, travelers, budget, theme
+
+Optional notes and destination city/country
+
+Simple and clean UI
+
+Supports edit mode to modify an existing trip
+
+📘 My Trips Page
+
+See all saved trips in a clean grid layout
+
+Each card shows title, dates, summary
+
+View full details in an organized layout
+
+Edit or delete instantly
+
+🗄️ Backend API (Spring Boot)
+
+REST Endpoints:
+
+POST /api/trips → Create Trip
+
+GET /api/trips → Get All Trips
+
+GET /api/trips/{id} → Get Trip By ID
+
+PUT /api/trips/{id} → Update Trip
+
+DELETE /api/trips/{id} → Delete Trip
+
+🔗 Frontend–Backend Integration
+
+Angular HttpClient for all API calls
+
+CORS enabled
+
+Real data persistence
+
+Full CRUD operations
+
+🏗️ Tech Stack
+Frontend
+
+Angular 17
+
+TypeScript
+
+HTML / CSS
+
+Responsive layout with custom theme
+
+Backend
+
+Java 21
+
+Spring Boot 3.5
+
+Spring Data JPA / Hibernate
+
+MySQL (or H2 for quick testing)
+
+🚀 Development (Frontend)
+
+Start development server:
+
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+Then open browser:
+👉 http://localhost:4200/
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+The app auto-reloads on file changes.
 
-```bash
+🛠️ Code Scaffolding (Angular CLI)
+
+Generate a new component:
+
 ng generate component component-name
-```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
+List all schematic tools:
+
 ng generate --help
-```
 
-## Building
-
-To build the project run:
-
-```bash
+🏗️ Building the Frontend
 ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
+Build files will be located inside the dist/ folder.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
+🧪 Running Unit Tests
 ng test
-```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+Runs tests using Karma.
 
-```bash
+🌐 Running End-to-End Tests
 ng e2e
-```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
+(Choose a testing framework like Cypress or Playwright if needed.)
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+🔮 Future Enhancements
+
+User authentication
+
+AI-powered itinerary generation
+
+Hotel & flight booking integrations
+
+Saved destinations
+
+Profile customization
+
+🤝 Contributors
+
+Jasnoor Kaur Batra
+
+Nainpreet Kaur
+
+Fariha Tashpia
+
+For more Angular CLI documentation, visit:
+https://angular.dev/tools/cli
