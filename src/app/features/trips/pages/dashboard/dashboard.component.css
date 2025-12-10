@@ -1,0 +1,668 @@
+:root {
+  --primary-color: #2ba79e;          /* teal for buttons / panels */
+  --primary-color-dark: #20857d;     /* darker teal hover */
+  --bg-color: #ede7e3;               /* beige page background */
+  --text-color: #171717;
+  --muted-text: #6b7280;
+  --card-bg: #ffffff;
+}
+
+/* PAGE WRAPPER */
+.dashboard-page {
+  min-height: 100vh;
+  background: var(--bg-color);
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: var(--bg-color);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-color-dark);
+  letter-spacing: 0.06em;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text-color);
+  text-decoration: none;
+  position: relative;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Zoom / hover effect on nav items */
+.nav-link:hover {
+  background: rgba(43, 167, 158, 0.12);
+  transform: scale(1.05) translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.logout-btn {
+  color: #e63946;
+}
+
+/* MAIN CONTENT WRAPPER */
+.dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+/* ===================== */
+/* HERO SECTION          */
+/* ===================== */
+
+.hero {
+  position: relative;
+  margin-top: 24px;
+  margin-bottom: 90px;        /* image ends above "Your Trips" */
+  min-height: 360px;
+  border-radius: 26px;
+  background-image: url('/assets/images/dashboard/dashboard_hero.jpeg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Flex wrapper for text area */
+.hero-inner {
+  position: relative;
+  height: 380px;
+  display: flex;
+  align-items: center;
+}
+
+/* Background image behind everything */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/background-dashboard.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+  border-radius: inherit; /* keep rounded corners on the image */
+}
+
+/* Text sits on top of image */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  padding: 60px 60px 40px;
+  color: #ffffff;
+}
+
+/* small "Welcome back" text */
+.hero-kicker {
+  font-size: 14px;
+  color: #f8fafc;
+  font-weight: 500;
+  margin-bottom: 6px;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  color: #e5e7eb;
+  margin-bottom: 20px;
+  max-width: 420px;
+}
+
+/* HERO ACTION BUTTON */
+.hero-actions {
+  margin-bottom: 18px;
+}
+
+.primary-btn {
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  background: var(--primary-color-dark);
+}
+
+.primary-btn.secondary {
+  background: #ffffff;
+  color: var(--primary-color-dark);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.primary-btn.secondary:hover {
+  background: #fefdfc;
+}
+
+/* ========================= */
+/* SEARCH BAR (hero-search)  */
+/* ========================= */
+.hero-search {
+  position: absolute;          /* float over bottom of hero image */
+  left: 50%;
+  bottom: -34px;
+  transform: translateX(-50%);
+
+  display: grid;
+  grid-template-columns:
+    1.15fr  /* Destination */
+    auto    /* divider */
+    1fr     /* Dates */
+    auto    /* divider */
+    1fr     /* Budget */
+    auto    /* divider */
+    1.1fr   /* Travellers */
+    auto;   /* Search button */
+
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 999px;
+  padding: 12px 18px;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 16px 32px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  max-width: 640px;
+  box-sizing: border-box;
+  margin-top: 20px;
+  z-index: 3;
+}
+
+.search-field {
+  padding: 0 14px;
+}
+
+/* label row with icon + text */
+.search-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.search-icon {
+  font-size: 14px;
+}
+
+.search-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-text);
+}
+
+.search-placeholder {
+  font-size: 13px;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.search-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.search-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.search-btn:hover {
+  transform: scale(1.05) translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  background: var(--primary-color-dark);
+}
+
+/* SECTION HEADERS */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 22px;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.section-subtitle {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin-bottom: 18px;
+}
+
+/* Text link button (for "add another trip" or "View all") */
+.text-link-btn {
+  border: none;
+  background: none;
+  color: var(--primary-color-dark);
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* YOUR TRIPS SECTION */
+.trips-section {
+  margin-bottom: 40px;
+}
+
+.empty-msg {
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.empty-msg p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Trips grid */
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.trip-card {
+  padding: 16px 16px 14px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+/* Card zoom hover */
+.trip-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.trip-card h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.trip-date {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin-bottom: 10px;
+}
+
+.trip-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.outline-btn.secondary {
+  border-color: #00a6a6;
+  color: #00a6a6;
+}
+
+.outline-btn.secondary:hover {
+  background: rgba(0, 166, 166, 0.08);
+}
+
+.outline-btn.danger {
+  border-color: #e63946;
+  color: #e63946;
+}
+
+.outline-btn.danger:hover {
+  background: rgba(230, 57, 70, 0.08);
+}
+
+
+/* Outline button for trip cards */
+.outline-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.outline-btn:hover {
+  transform: scale(1.05) translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+}
+
+/* DESTINATIONS SECTION */
+.destinations-section {
+  margin-top: 12px;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Destination card */
+.destination-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+/* Zoom hover on destination card */
+.destination-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+}
+
+.destination-image-wrapper {
+  height: 170px;
+  overflow: hidden;
+}
+
+.destination-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.destination-card:hover .destination-image-wrapper img {
+  transform: scale(1.05);
+}
+
+.destination-info {
+  padding: 12px 14px 14px;
+}
+
+.destination-info h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+.destination-tagline {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin-bottom: 10px;
+}
+
+/* Explore button inside card */
+.explore-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.explore-btn:hover {
+  transform: scale(1.06) translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  background: var(--primary-color-dark);
+}
+
+/* ===================== */
+/* DROPDOWN ENHANCEMENTS */
+/* ===================== */
+
+.dropdown-wrapper {
+  position: relative;
+}
+
+/* generic dropdown box */
+.dropdown-menu {
+  position: absolute;
+  top: 54px;
+  left: 14px;
+  min-width: 220px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+  padding: 12px 14px;
+  z-index: 30;
+  animation: dropdownFade 0.18s ease-out;
+  transform-origin: top;
+}
+
+/* list items for destination / budget */
+.dropdown-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(43, 167, 158, 0.08);
+  transform: translateY(-1px);
+}
+
+/* date dropdown */
+.date-menu label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--muted-text);
+}
+
+.date-menu input[type="date"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 13px;
+}
+
+/* date flexible toggle (visual only) */
+.date-toggle-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.date-toggle {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: #f8fafc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.date-toggle.active {
+  background: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+.apply-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* travellers dropdown */
+.travellers-menu {
+  min-width: 260px;
+}
+
+.traveller-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.traveller-type {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.traveller-note {
+  font-size: 11px;
+  color: var(--muted-text);
+  margin: 2px 0 0;
+}
+
+.traveller-counter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.traveller-counter button {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.9);
+  background: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.traveller-counter span {
+  min-width: 18px;
+  text-align: center;
+}
+
+/* ===================== */
+/* ANIMATIONS            */
+/* ===================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* BASIC RESPONSIVE TWEAKS */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+
+  .hero-inner {
+    height: 340px;
+  }
+
+  .hero-text {
+    padding: 40px 26px 30px;
+    max-width: 100%;
+  }
+
+  .hero-search {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    max-width: 100%;
+    bottom: -44px;
+  }
+
+  .hero-search .search-divider {
+    display: none;
+  }
+
+  .hero-search {
+    border-radius: 18px;
+  }
+
+
+}

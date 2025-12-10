@@ -1,0 +1,54 @@
+<div class="login-page">
+  <div class="auth-container">
+
+    <div class="auth-card">
+      <h2>Welcome Back 👋</h2>
+      <p class="subtitle">Log in to continue planning your adventures</p>
+
+      <form (ngSubmit)="login()">
+
+        <!-- Email -->
+        <label>Email</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+
+        <!-- Password -->
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        />
+
+        <!-- Error -->
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <!-- Login Button -->
+        <button type="submit" class="primary-btn" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Log In</span>
+          <span *ngIf="isLoading" class="loader"></span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span></span>
+        <p>Don't have an account?</p>
+        <span></span>
+      </div>
+
+      <button class="secondary-btn" (click)="goToRegister()">
+        Create an account
+      </button>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,242 @@
+<div class="dashboard-page">
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">Roamio</div>
+    </div>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard" class="nav-link">My Trips</a>
+      <a routerLink="/profile" class="nav-link">Profile</a>
+      <button class="nav-link logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="dashboard">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-kicker">Welcome back, {{ userName }} 👋</p>
+          <h1>Plan Your Next Adventure with Roamio</h1>
+          <p class="hero-subtitle">
+            Create trips, explore new destinations, and keep your itinerary
+            organized in one place.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" (click)="goToTripOptions()">
+              + Create a New Trip
+            </button>
+          </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="hero-search">
+
+          <!-- DESTINATION -->
+          <div class="search-field dropdown-wrapper">
+            <div class="search-label-row">
+              <span class="search-icon">📍</span>
+              <span class="search-label">Destination</span>
+            </div>
+
+            <span class="search-placeholder" (click)="toggleDestination()">
+              {{ selectedDestination || 'Where do you want to go?' }}
+            </span>
+
+            <div class="dropdown-menu" *ngIf="showDestination">
+              <div class="dropdown-item"
+                   *ngFor="let c of countryList"
+                  (click)="selectDestination(c)">
+                {{ c }}
+              </div>
+            </div>
+          </div>
+
+          <div class="search-divider"></div>
+
+          <!-- DATES -->
+          <div class="search-field dropdown-wrapper">
+            <div class="search-label-row">
+              <span class="search-icon">📅</span>
+              <span class="search-label">Dates</span>
+            </div>
+
+            <span class="search-placeholder" (click)="toggleDates()">
+              {{ startDate && endDate ? startDate + ' → ' + endDate : 'Add dates' }}
+            </span>
+
+            <div class="dropdown-menu date-menu" *ngIf="showDates">
+              <div class="date-toggle-row">
+                <button type="button" class="date-toggle active">Calendar</button>
+                <button type="button" class="date-toggle">Flexible dates</button>
+              </div>
+
+              <label>Start Date</label>
+              <input type="date" [(ngModel)]="startDate" />
+
+              <label style="margin-top:10px;">End Date</label>
+              <input type="date" [(ngModel)]="endDate" />
+
+              <button class="apply-btn" (click)="applyDates()">Apply</button>
+            </div>
+          </div>
+
+          <div class="search-divider"></div>
+
+          <!-- BUDGET -->
+          <div class="search-field dropdown-wrapper">
+            <div class="search-label-row">
+              <span class="search-icon">💰</span>
+              <span class="search-label">Budget</span>
+            </div>
+
+            <span class="search-placeholder" (click)="toggleBudget()">
+              {{ selectedBudget || 'Set max budget' }}
+            </span>
+
+            <div class="dropdown-menu" *ngIf="showBudget">
+              <div class="dropdown-item"
+                   *ngFor="let b of budgetOptions"
+                  (click)="selectBudget(b)">
+                Under {{ b }}
+              </div>
+            </div>
+          </div>
+
+          <div class="search-divider"></div>
+
+          <!-- TRAVELLERS -->
+          <div class="search-field dropdown-wrapper">
+            <div class="search-label-row">
+              <span class="search-icon">👥</span>
+              <span class="search-label">Travellers</span>
+            </div>
+
+            <span class="search-placeholder" (click)="toggleTravellers()">
+              {{ adults + children }} traveller{{ (adults + children) > 1 ? 's' : '' }}
+            </span>
+
+            <div class="dropdown-menu travellers-menu" *ngIf="showTravellers">
+              <div class="traveller-row">
+                <div>
+                  <p class="traveller-type">Adults</p>
+                  <p class="traveller-note">Ages 13+</p>
+                </div>
+                <div class="traveller-counter">
+                  <button type="button" (click)="changeAdults(-1)">−</button>
+                  <span>{{ adults }}</span>
+                  <button type="button" (click)="changeAdults(1)">+</button>
+                </div>
+              </div>
+
+              <div class="traveller-row">
+                <div>
+                  <p class="traveller-type">Children</p>
+                  <p class="traveller-note">Ages 0–12</p>
+                </div>
+                <div class="traveller-counter">
+                  <button type="button" (click)="changeChildren(-1)">−</button>
+                  <span>{{ children }}</span>
+                  <button type="button" (click)="changeChildren(1)">+</button>
+                </div>
+              </div>
+
+              <button class="apply-btn" (click)="closeTravellers()">
+                Done
+              </button>
+            </div>
+          </div>
+
+          <button class="search-btn">
+            <span>Search</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= YOUR TRIPS ================= -->
+    <section class="trips-section">
+      <div class="section-header">
+        <h2>Your Trips</h2>
+
+        <button class="text-link-btn"
+                *ngIf="trips.length > 0"
+                (click)="goToTripOptions()">
+          + Add another trip
+        </button>
+      </div>
+
+      <div *ngIf="trips.length === 0" class="empty-msg">
+        <p>You have no trips yet.</p>
+        <button class="primary-btn secondary" (click)="goToTripOptions()">
+          Create your first trip
+        </button>
+      </div>
+
+      <div class="trips-grid" *ngIf="trips.length > 0">
+        <div class="trip-card" *ngFor="let trip of trips">
+
+          <h3>{{ trip.title }}</h3>
+
+          <p class="trip-date">
+            {{ trip.startDate }} → {{ trip.endDate }}
+          </p>
+
+          <div class="trip-card-actions">
+
+            <button class="outline-btn" (click)="viewTrip(trip.id)">
+              View
+            </button>
+
+            <button class="outline-btn secondary" (click)="editTrip(trip.id)">
+              Edit
+            </button>
+
+            <button class="outline-btn danger" (click)="deleteTrip(trip.id)">
+              Delete
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DESTINATIONS SECTION ================= -->
+    <section class="destinations-section">
+      <div class="section-header">
+        <h2>Explore Destinations 🌍</h2>
+        <p class="section-subtitle">
+          Discover curated countries to inspire your next itinerary.
+        </p>
+      </div>
+
+      <div class="destinations-grid">
+        <div class="destination-card"
+             *ngFor="let dest of destinations"
+            (click)="openCountry(dest.name)">
+
+          <div class="destination-image-wrapper">
+            <img [src]="dest.img" [alt]="dest.name" />
+          </div>
+
+          <div class="destination-info">
+            <h3>{{ dest.name }}</h3>
+            <p class="destination-tagline">
+              Tap to explore top cities and attractions.
+            </p>
+            <button class="explore-btn"
+                    (click)="openCountry(dest.name); $event.stopPropagation()">
+              Explore {{ dest.name }}
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

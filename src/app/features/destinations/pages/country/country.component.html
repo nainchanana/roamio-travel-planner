@@ -1,0 +1,88 @@
+country.component.html
+<div class="country-page">
+  <div class="country-inner">
+
+    <!-- HERO HEADER -->
+    <header class="country-header">
+      <div class="header-left">
+        <div class="country-tag">Destination</div>
+        <h2 class="country-title">{{ countryName }}</h2>
+        <p class="country-subtitle">
+          {{ heroSubtitle }}
+        </p>
+
+        <div class="country-chips" *ngIf="heroChips.length">
+          <span class="chip" *ngFor="let chip of heroChips">
+            {{ chip }}
+          </span>
+        </div>
+      </div>
+
+      <div class="header-image">
+        <img [src]="heroImage" [alt]="countryName" />
+      </div>
+    </header>
+
+    <!-- ATTRACTIONS -->
+    <section class="attractions-section">
+      <h3 class="section-heading">
+        Top attractions in {{ countryName }}:
+      </h3>
+
+      <div class="attractions-grid">
+        <div class="attraction-card" *ngFor="let place of attractions">
+          <div class="attraction-image-wrapper">
+            <img [src]="place.img" [alt]="place.name" />
+          </div>
+          <div class="attraction-body">
+            <h3>{{ place.name }}</h3>
+            <p>{{ place.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARIES -->
+    <section class="itineraries-section" *ngIf="itineraries.length">
+      <h3 class="section-heading">
+        Suggested itineraries
+      </h3>
+
+      <div class="itineraries-grid">
+        <div class="itinerary-card" *ngFor="let plan of itineraries">
+          <h4>{{ plan.title }}</h4>
+          <p class="itinerary-meta">
+            {{ plan.days }} days · {{ plan.theme }}
+          </p>
+          <ul>
+            <li *ngFor="let stop of plan.stops">
+              {{ stop }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP PREVIEW & GALLERY -->
+    <section class="map-gallery-section">
+      <!-- Map -->
+      <div class="map-section" *ngIf="mapImage">
+        <h3 class="section-heading">Map preview</h3>
+        <div class="map-card">
+          <img [src]="mapImage" [alt]="countryName + ' map'" />
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="gallery-section" *ngIf="galleryPhotos.length">
+        <h3 class="section-heading">Photo gallery</h3>
+        <div class="gallery-strip">
+          <div class="gallery-item" *ngFor="let photo of galleryPhotos">
+            <img [src]="photo" [alt]="countryName + ' photo'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

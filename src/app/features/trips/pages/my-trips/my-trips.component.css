@@ -1,0 +1,339 @@
+:root {
+  --primary-color: #2ba79e;
+  --primary-color-dark: #20857d;
+  --bg-color: #ede7e3;
+  --text-color: #171717;
+  --muted-text: #6b7280;
+  --card-bg: #ffffff;
+}
+
+/* PAGE WRAPPER */
+.my-trips-page {
+  min-height: 100vh;
+  background: var(--bg-color);
+  padding: 32px 16px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.my-trips-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* HEADER BAR */
+.my-trips-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.my-trips-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.my-trips-title {
+  font-size: 26px;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.my-trips-subtitle {
+  font-size: 13px;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* BACK BUTTON (if you added one) */
+.back-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+}
+
+/* FILTERS ROW (optional) */
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.filter-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: #f9fafb;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-chip.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.filter-chip:hover {
+  transform: translateY(-1px);
+}
+
+/* EMPTY STATE */
+.my-trips-empty {
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-top: 8px;
+}
+
+.my-trips-empty p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+/* REUSE PRIMARY BUTTON STYLE */
+.primary-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.primary-btn:hover {
+  transform: scale(1.04) translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  background: var(--primary-color-dark);
+}
+
+/* TRIPS GRID */
+.my-trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+/* CARD STYLE (matches dashboard trip cards but slightly richer) */
+.my-trip-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.my-trip-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.my-trip-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.my-trip-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.my-trip-badge {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(43, 167, 158, 0.08);
+  color: var(--primary-color-dark);
+}
+
+/* META INFO */
+.my-trip-meta {
+  font-size: 12px;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.my-trip-dates {
+  font-size: 13px;
+  color: var(--text-color);
+  margin: 2px 0 4px;
+}
+
+/* CARD FOOTER BUTTONS */
+.my-trip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.trip-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Outline buttons */
+.outline-btn,
+.danger-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.8);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.outline-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+}
+
+.danger-btn {
+  border-color: #f97373;
+  color: #b91c1c;
+}
+
+.danger-btn:hover {
+  background: #fee2e2;
+}
+
+/* SMALL LABEL ON LEFT (e.g., "X days • Y travelers") */
+.my-trip-summary {
+  font-size: 12px;
+  color: var(--muted-text);
+}
+
+/* SIMPLE FADE ANIMATION (OPTIONAL) */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.my-trip-card {
+  animation: fadeIn 0.35s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .my-trips-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .my-trips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ===================== SINGLE TRIP VIEW ===================== */
+
+.view-trip-page {
+  margin: 0 auto;
+  max-width: 780px;
+  width: 100%;
+  animation: fadeIn 0.35s ease;
+}
+
+.view-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.view-title-group {
+  text-align: right;
+}
+
+.view-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.view-dates {
+  font-size: 14px;
+  margin-top: 4px;
+  color: var(--muted-text);
+}
+
+/* Trip details card */
+.view-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 26px;
+}
+
+.view-item label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.view-item p {
+  font-size: 17px;
+  margin-top: 4px;
+  color: var(--text-color);
+}
+
+.view-item.full {
+  grid-column: span 2;
+}
+
+/* Buttons row */
+.view-actions {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+}

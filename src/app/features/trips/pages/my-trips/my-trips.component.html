@@ -1,0 +1,106 @@
+<div class="my-trips-page">
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">Roamio</div>
+    </div>
+
+    <div class="nav-links">
+      <a routerLink="/dashboard" class="nav-link">Dashboard</a>
+      <a routerLink="/my-trips" class="nav-link active">My Trips</a>
+    </div>
+
+    <button class="nav-link logout-btn" (click)="backToDashboard()">
+      Back to Dashboard
+    </button>
+  </nav>
+
+  <main class="my-trips-main">
+
+    <!-- ===================== SINGLE TRIP VIEW ===================== -->
+<div *ngIf="selectedTrip as trip" class="view-trip-page">
+
+  <!-- Header + Back -->
+  <div class="view-header">
+    <button class="back-btn" (click)="loadAllTrips()">
+      ← Back to My Trips
+    </button>
+
+    <div class="view-title-group">
+      <h1 class="view-title">{{ trip.title }}</h1>
+      <p class="view-dates">{{ trip.startDate }} → {{ trip.endDate }}</p>
+    </div>
+  </div>
+
+  <!-- Trip Details Card -->
+  <div class="view-card">
+
+    <div class="view-item">
+      <label>Travellers</label>
+      <p>{{ trip.travelers }}</p>
+    </div>
+
+    <div class="view-item">
+      <label>Destination Country</label>
+      <p>{{ trip.destinationCountry || '—' }}</p>
+    </div>
+
+    <div class="view-item">
+      <label>Destination City</label>
+      <p>{{ trip.destinationCity || '—' }}</p>
+    </div>
+
+    <div class="view-item">
+      <label>Budget</label>
+      <p>{{ trip.budget ? ('$' + trip.budget) : '—' }}</p>
+    </div>
+
+    <div class="view-item full">
+      <label>Theme</label>
+      <p>{{ trip.theme || '—' }}</p>
+    </div>
+
+    <div class="view-item full">
+      <label>Notes</label>
+      <p>{{ trip.notes || '—' }}</p>
+    </div>
+
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="view-actions">
+    <button class="outline-btn" (click)="editTrip(trip)">Edit</button>
+    <button class="danger-btn" (click)="deleteTrip(trip)">Delete</button>
+  </div>
+
+</div>
+
+
+    <!-- ===================== LIST VIEW ===================== -->
+    <h1 *ngIf="!selectedTrip">My Trips</h1>
+
+    <div *ngIf="trips.length === 0 && !selectedTrip" class="empty-msg">
+      <p>You haven’t saved any trips yet.</p>
+      <a routerLink="/trip-options" class="primary-btn">Create your first trip</a>
+    </div>
+
+    <section class="trip-list" *ngIf="trips.length > 0 && !selectedTrip">
+      <article class="trip-card" *ngFor="let trip of trips">
+        <h2>{{ trip.title }}</h2>
+        <p class="trip-dates">{{ trip.startDate }} → {{ trip.endDate }}</p>
+
+        <p class="trip-line">
+          {{ trip.travelers }} traveller{{ trip.travelers > 1 ? 's' : '' }}
+          <span *ngIf="trip.destinationCountry"> · {{ trip.destinationCountry }}</span>
+          <span *ngIf="trip.destinationCity"> · {{ trip.destinationCity }}</span>
+        </p>
+
+        <div class="trip-actions">
+          <button class="outline-btn" (click)="loadSingleTrip(trip.id!)">View</button>
+          <button class="outline-btn secondary" (click)="editTrip(trip)">Edit</button>
+          <button class="outline-btn danger" (click)="deleteTrip(trip)">Delete</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+</div>

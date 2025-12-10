@@ -1,0 +1,175 @@
+<div class="trip-options-page">
+  <div class="trip-options-container">
+
+    <h2>Plan Your Trip ✈</h2>
+    <p>Select what you want to explore first</p>
+
+    <div class="options-grid">
+      <button class="option-card">
+        <span>🛏</span>
+        Stays
+      </button>
+
+      <button class="option-card">
+        <span>✍</span>
+        Travel Blogs
+      </button>
+
+      <button class="option-card">
+        <span>🗺</span>
+        Day Tour
+      </button>
+
+      <button class="option-card">
+        <span>🎡</span>
+        Things to Do
+      </button>
+
+      <button class="option-card">
+        <span>💸</span>
+        Discounts
+      </button>
+    </div>
+
+    <!-- thin line like in the screenshot -->
+    <hr class="section-divider" />
+
+    <!-- QUICK TRIP PLANNER / EDIT TRIP -->
+    <section class="quick-planner">
+      <h3 class="planner-title">
+        {{ isEditMode ? 'Edit Trip' : 'Quick Trip Planner' }}
+      </h3>
+      <p class="planner-subtitle">
+        Save a trip with basic details so it appears in your
+        <span>My Trips</span> dashboard.
+      </p>
+
+      <!-- use saveTrip() so it works for create + edit -->
+      <form class="planner-form" (ngSubmit)="saveTrip()" #tripForm="ngForm">
+
+        <div class="form-group">
+          <label>Trip name *</label>
+          <input
+            type="text"
+            class="planner-input"
+            name="title"
+            [(ngModel)]="title"
+            placeholder="Summer in Italy"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Start date *</label>
+          <input
+            type="date"
+            class="planner-input"
+            name="startDate"
+            [(ngModel)]="startDate"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>End date *</label>
+          <input
+            type="date"
+            class="planner-input"
+            name="endDate"
+            [(ngModel)]="endDate"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Travellers</label>
+          <input
+            type="number"
+            class="planner-input"
+            name="travelers"
+            [(ngModel)]="travelers"
+            min="1"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Budget (optional)</label>
+          <input
+            type="number"
+            class="planner-input"
+            name="budget"
+            [(ngModel)]="budget"
+            placeholder="2000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Theme</label>
+          <input
+            type="text"
+            class="planner-input"
+            name="theme"
+            [(ngModel)]="theme"
+            placeholder="Adventure, Relax, City Explorer..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Destination country</label>
+          <input
+            type="text"
+            class="planner-input"
+            name="destinationCountry"
+            [(ngModel)]="destinationCountry"
+            placeholder="Italy, Japan, Canada..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Destination city (optional)</label>
+          <input
+            type="text"
+            class="planner-input"
+            name="destinationCity"
+            [(ngModel)]="destinationCity"
+            placeholder="Rome, Tokyo, Vancouver..."
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea
+            class="planner-textarea"
+            name="notes"
+            [(ngModel)]="notes"
+            rows="3"
+            placeholder="Rough ideas: must-see places, food spots, etc."
+          ></textarea>
+        </div>
+
+        <div class="save-row">
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="isSaving"
+          >
+            {{
+              isSaving
+                ? (isEditMode ? 'Updating...' : 'Saving...')
+                : (isEditMode ? 'Update Trip' : 'Save Trip')
+            }}
+          </button>
+        </div>
+
+        <p class="status status-error" *ngIf="saveError">
+          {{ saveError }}
+        </p>
+        <p class="status status-success" *ngIf="saveSuccess">
+          {{ saveSuccess }}
+        </p>
+
+      </form>
+    </section>
+
+  </div>
+</div>
